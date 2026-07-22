@@ -1,0 +1,71 @@
+'\" t
+.\"     Title: is-compressed
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "IS\-COMPRESSED" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+is-compressed \- checks if any variable in a netCDF file is compressed\-by\-gathering
+.SH "SYNOPSIS"
+.sp
+.nf
+is\-compressed [options] FILE
+.fi
+.SH "DESCRIPTION"
+.sp
+Test if any variable in FILE is compressed\-by\-gathering\&. Exit status is 0 if compressed, 255 if not compressed\&.
+.SH "OPTIONS"
+.PP
+\fB\-d\fR, \fB\-\-debug\fR
+.RS 4
+add verbosity to the output
+.RE
+.PP
+\fB\-h\fR, \fB\-\-help\fR
+.RS 4
+display this help and exit
+.RE
+.PP
+\fB\-V\fR, \fB\-\-version\fR
+.RS 4
+output version information and exit
+.RE
+.SH "SEE ALSO"
+.sp
+\fBcompress\-ncc\fR(1), \fBdecompress\-ncc\fR(1), \fBscatter\-ncc\fR(1), https://cfconventions\&.org/Data/cf\-conventions/cf\-conventions\-1\&.7/build/ch08s02\&.html
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Sergey Malyshev
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

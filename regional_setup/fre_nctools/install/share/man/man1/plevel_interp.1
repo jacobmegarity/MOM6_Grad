@@ -1,0 +1,197 @@
+'\" t
+.\"     Title: plevel_interp
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "PLEVEL_INTERP" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+plevel_interp \- Interpolates data from model levels to pressure level
+.SH "SYNOPSIS"
+.sp
+.nf
+plevel_interp
+.fi
+.SH "DESCRIPTION"
+.sp
+plevel_interp reads a NetCDF file and interpolates data from model levels to pressure levels\&. The input model grid is a hybrid sigma\-pressure coordinate and the output pressure levels may be specified\&. The minimum required input fields are \fIbk\fR, \fIpk\fR, and \fIps\fR\&.
+.sp
+This program also reads in a required namelist file, \fIplev\&.input\&.nml\fR, which must have at least an \fIinput\fR namelist, which will specify the input file name, the output file name, the output pressure levels, and the names of the fields to be interpolated\&. The input and output files must be specified\&. The namelist \fIinput\fR variables are:
+.SH "NAMELIST"
+.sp
+The \fIinput\fR namelist contains the following variables:
+.PP
+\fBcharacter(len=256)\fR :: \fIin_file_name\fR
+.RS 4
+Input NetCDF file\&.
+.RE
+.PP
+\fBcharacter(len=256)\fR :: \fIout_file_name\fR
+.RS 4
+Output NetCDF file\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME), dimension(MAX_FIELD_NAMES)\fR :: \fIfield_names\fR
+.RS 4
+Names of (additional) fields to be interpolated\&. If do_all_fields and do_all_3d_fields are false, then these fields must be present\&.
+.RE
+.PP
+\fBreal, dimension(MAX_PLEVS)\fR :: \fIpout\fR
+.RS 4
+Output pressure levels in pascals\&.
+.RE
+.PP
+\fBlogical\fR :: \fIdo_all_fields\fR = \&.false\&.
+.RS 4
+If \&.true\&., interpolate all fields in the input file\&.
+.RE
+.PP
+\fBlogical\fR :: \fIdo_all_3d_fields\fR = \&.false\&.
+.RS 4
+If \&.true\&., interpolate all 3D fields in the input file\&.
+.RE
+.PP
+\fBlogical\fR :: \fImask_extrap\fR = \&.false\&.
+.RS 4
+If \&.true\&., set points below the bottom level to the missing value
+.RE
+.PP
+\fBinteger\fR :: \fItime_beg\fR = 1
+.RS 4
+Starting time index\&.
+.RE
+.PP
+\fBinteger\fR :: \fItime_end\fR = 0
+.RS 4
+Ending time index\&. If 0, use the last time index\&.
+.RE
+.PP
+\fBinteger\fR :: \fItime_inc\fR = 1
+.RS 4
+Time index increment\&.
+.RE
+.PP
+\fBlogical\fR :: \fIallow_zero_topog\fR = \&.false\&.
+.RS 4
+If \&.true\&., allow zero topography\&.
+.RE
+.PP
+\fBlogical\fR :: \fIallow_zero_sphum\fR = \&.false\&.
+.RS 4
+If \&.true\&., allow zero specific humidity\&.
+.RE
+.PP
+\fBlogical\fR :: \fIuse_default_missing_value\fR = \&.false\&.
+.RS 4
+If \&.true\&., use the NetCDF default for missing/fill value
+.RE
+.PP
+\fBinteger\fR :: \fIverbose\fR = 1
+.RS 4
+Verbose level\&. The higher the number, the more output\&. Useful for debugging\&.
+.RE
+.PP
+\fBinteger\fR :: \fIuser_deflation\fR = \-1
+.RS 4
+Deflation level for new variables\&. \-1 means use input file settings\&.
+.RE
+.PP
+\fBinteger\fR :: \fIuser_shuffle\fR = \-1
+.RS 4
+Shuffle setting for new variables\&. \-1 means use input file settings\&.
+.RE
+.PP
+\fBcharacter(len=4096)\fR :: \fIcommand_line\fR
+.RS 4
+This program is typically called using the plevel\&.sh script\&. This variable will hold the string used to launch this program, which is added to the history attribute of the written NetCDF file\&. If this variable is empty, then the namelist options with their values will be added to the history attribute\&.
+.RE
+.sp
+The namelist \fInames\fR variables are:
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fItemp_name\fR = \fItemp\fR
+.RS 4
+Name of the temperature valuable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIsphum_name\fR = \fIsphum\fR
+.RS 4
+Name of the specific humidity variable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIhght_name\fR = \fIhght\fR
+.RS 4
+Name of the height variable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIslp_name\fR = \fIslp\fR
+.RS 4
+Name of the surface level pressure variable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIps_name\fR = \fIps\fR
+.RS 4
+Name of the pressure variable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIzsurf_name\fR = \fIzsurf\fR
+.RS 4
+Name of the absolute surface elevation variable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIbk_name\fR = \fIbk\fR
+.RS 4
+Name of the bk variable\&.
+.RE
+.PP
+\fBcharacter(len=NF90_MAX_NAME)\fR :: \fIpk_name\fR = \fIpk\fR
+.RS 4
+name of the pk variable\&.
+.RE
+.SH "FILES"
+.PP
+\fIplev\&.input\&.nml\fR
+.RS 4
+File that contains the
+\fIinput\fR
+and optional
+\fInames\fR
+Fortran namelist\&.
+.RE
+.SH "SEE ALSO"
+.sp
+\fBplevel\&.sh\fR(1), \fBnetcdf\fR(3)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Bruce Wyman
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

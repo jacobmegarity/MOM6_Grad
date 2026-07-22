@@ -1,0 +1,109 @@
+'\" t
+.\"     Title: time_average
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "TIME_AVERAGE" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+time_average \- Average variables in a netCDF file over the time axis
+.SH "DESCRIPTION"
+.sp
+\fItime_average\fR reads the variables in a netCDF file, and computes an average of those variables over the time axis\&. \fItime_average\fR uses a Fortran namelist \fIinput\fR to configure the application\&.
+.SH "NAMELIST"
+.PP
+\fBcharacter(len=2048)\fR, dimension(MAX_FILES) :: \fIfile_names\fR
+.RS 4
+Input file names\&.
+.RE
+.PP
+*character(len=2048) :: \fIfile_name_out\fR
+.RS 4
+Output file name\&.
+.RE
+.PP
+\fBlogical\fR :: \fIuse_end_time\fR = \&.true\&.
+.RS 4
+Use the last time as the averaged time value if
+\fI\&.true\&.\fR\&.
+.RE
+.PP
+\fBlogical\fR :: \fIverbose\fR = \&.false\&.
+.RS 4
+Be more verbose\&.
+.RE
+.PP
+\fBlogical\fR :: \fIadd_cell_methods\fR = \&.false\&.
+.RS 4
+Adds time axis bounds and cell methods (CF convention)
+.RE
+.PP
+\fBlogical\fR :: \fIskip_tavg_errors\fR = \&.false\&.
+.RS 4
+Ignore "average information does not agree" errors\&.
+.RE
+.PP
+\fBlogical\fR :: \fIsuppress_warnings\fR = \&.false\&.
+.RS 4
+Suppress warning messages (use with caution)\&.
+.RE
+.PP
+\fBreal\fR :: \fIfrac_valid_data\fR = 0\&.0
+.RS 4
+Minimum fraction of missing data needed for valid data\&. Defaults to 0\&.0\&.
+.RE
+.PP
+\fBinteger\fR :: \fIuser_deflation\fR = \-1
+.RS 4
+If using NetCDF4, use deflation level\&. Defaults to input file settings (\-1)\&.
+.RE
+.PP
+\fBinteger\fR :: \fIuser_shuffle\fR = \-1
+.RS 4
+If using NetCDF4, use shuffle if 1 and don\(cqt use if 0\&. Defaults to input file settings (\-1)\&.
+.RE
+.PP
+\fBcharacter(len=8192)\fR :: \fIcommand_line\fR
+.RS 4
+String to add to the provenance (history) attribute to the output netCDF file\&.
+.RE
+.SH "SEE ALSO"
+.sp
+\fBtimavg\fR(1), \fBnetcdf\fR(1), \fBnetcdf\fR(3)
+.sp
+\fICF Metadata Conventions\fR (https://cfconventions\&.org/)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Bruce Wyman
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

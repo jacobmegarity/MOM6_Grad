@@ -1,0 +1,4 @@
+FRE-NCtools/
+*.grib
+*.nc
+env/

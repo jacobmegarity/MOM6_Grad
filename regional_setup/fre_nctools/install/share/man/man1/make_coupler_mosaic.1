@@ -1,0 +1,138 @@
+'\" t
+.\"     Title: make_coupler_mosaic
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "MAKE_COUPLER_MOSAIC" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+make_coupler_mosaic \- Generate exchange grids for FMS coupler
+.SH "SYNOPSIS"
+.sp
+.nf
+make_coupler_mosaic \-\-atmos_mosaic \fIfile_name\fR \-\-ocean_mosaic \fIfile_name\fR \-\-ocean_topog \fIfile_name\fR [options]
+.fi
+.SH "DESCRIPTION"
+.sp
+make_coupler_mosaic generates three exchange grids for the FMS coupler\&. The output file includes exchange grid files for fluxes between atmosphere and surface (sea ice and land), exchange grid files for runoff between land and sea ice\&. There might be more than one exchange grid files between two model solo mosaic because there might be multiple tiles in a solo mosaic\&. The exchange grid information is between model grid, not between super grid\&. We assume the refinement ratio between model grid and super grid is 2\&. Currently we only output the exchange grid on T\-cell\&. Besides generating the exchange grid files, make_coupler_mosaic also generates the coupler mosaic file (the file name will be mosaic_name\&.nc) which contains the atmos, land and ocean mosaic path, ocean mosaic topog path and exchange grid file path\&. make_coupler_mosaic expects NetCDF format input\&.
+.SH "OPTIONS"
+.SS "Required"
+.PP
+\fB\-\-atmos_mosaic\fR \fIfile_name\fR
+.RS 4
+Specify the atmosphere mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&. Each grid is required to be logically rectangular grid\&. The file name can not be
+\fImosaic\&.nc\fR
+.RE
+.PP
+\fB\-\-ocean_mosaic\fR \fIfile_name\fR
+.RS 4
+Specify the ocean mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&. The file name can not be
+\fImosaic\&.nc\fR
+.RE
+.PP
+\fB\-\-ocean_topog\fR \fIfile_name\fR
+.RS 4
+Specify the topography information for ocean mosaic\&. The field name of the topography is depth_tile# or depth when ntiles = 1, The topography data is positive down\&.
+.RE
+.SS "Optional"
+.PP
+\fB\-\-land_mosaic\fR \fIfile_name\fR
+.RS 4
+Specify the land mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&. Each grid is required to be logically rectangular grid\&. When land_mosaic is not specified, atmosphere mosaic will be used to specify land mosaic\&. The file name can not be
+\fImosaic\&.nc\fR\&.
+.RE
+.PP
+\fB\-\-wave_mosaic\fR \fIfile_name\fR
+.RS 4
+Specify the wave mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&. Each grid is required to be logically rectangular grid\&. When wave_mosaic is specified, exchange grid information between wave mosaic and ocean mosaic will be generated\&. Otherwise none of both will be created\&.
+.RE
+.PP
+\fB\-\-interp_order\fR \fIorder\fR
+.RS 4
+Specify the order of conservative interpolation\&. Its value can be 1 ( linear order ) or 2 ( second order ) with default value 2\&.
+.RE
+.PP
+\fB\-\-sea_level\fR \fIlevel\fR
+.RS 4
+Specify the sea level ( in meters ) and its value will be used to determine land/sea mask\&. When topography of a grid cell is less than sea level, this grid cell will be land, otherwise it will be ocean\&. Default value is 0
+.RE
+.PP
+\fB\-\-mosaic_name\fR \fImosaic_name\fR
+.RS 4
+Coupler mosaic name\&. The output coupler mosaic file will be
+\fImosaic_name\fR\&.nc\&. default value is
+\fImosaic\fR\&.
+.RE
+.PP
+\fB\-\-area_ratio_thresh\fR \fIthreshold\fR
+.RS 4
+Criteria to decide if an overlap between any two model is an exchange grid or not\&. When overlap area/model grid area is greater than area_ratio_thresh, that overlap is saved as exchange grid\&. The default value is 1\&.e\-6
+.RE
+.sp
+\fB\-\-check\fR
+.sp
+Check the tiling error\&.
+.sp
+\fB\-\-print_memory\fR
+.sp
+Debug memory usage\&.
+.sp
+\fB\-\-rotate_poly\fR
+.sp
+Set to calculate polar polygon areas by calculating the area of a copy of the polygon, with the copy being rotated far away from the pole\&.
+.sp
+\fB\-\-verbose\fR
+.sp
+Print out messages during running\&.
+.SH "EXAMPLES"
+.sp
+A sample call to make_coupler_mosaic that makes exchange grids for atmosphere, land and ocean mosaic (atmosphere and land are coincident) is:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_coupler_mosaic \-\-atmos_mosaic atmos_mosaic\&.nc \e
+    \-\-ocean_mosaic ocean_mosaic\&.nc \-\-ocean_topog ocean_topog\&.nc
+.fi
+.if n \{\
+.RE
+.\}
+.SH "SEE ALSO"
+.sp
+\fBmake_solo_mosaic\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

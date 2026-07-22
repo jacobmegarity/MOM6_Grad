@@ -1,0 +1,243 @@
+'\" t
+.\"     Title: check_mask
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "CHECK_MASK" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+check_mask \- configure the processors which contain all land points
+.SH "SYNOPSIS"
+.sp
+.nf
+check_mask \-\-grid_file \fIgrid_file\fR [options]
+.fi
+.SH "DESCRIPTION"
+.sp
+check_mask is used to configure the processors which contains all land points to be masked out for ocean model (\fB\-\-model\fR ocean)\&. It also is used to configure the processors which contains all ocean points to be masked out for land model (\fB\-\-model\fR land)\&. This program is supposed to run on single processor\&. This tool will print out number of processors to be masked, layout of the domain, masked out processors list\&. These information will be written into files, with file name is mask_table\&.n_mask\&.layout(1)Xlayout(2)\&. The model is expected to read file mask_table if you want to mask out some processors\&.
+.sp
+The ocean model is assumed to be logically rectangular grid and land model could be multiple tiles grid (like cubic sphere grid with 6 tiles)\&. For land model, each processor list has three entries: layout position in x\-direction, layout position in y\-direction and tile number\&. For ocean model, each processor list has two entries: layout position in x\-direction, layout position in y\-direction\&.
+.sp
+The purpose of using mask domain is to decrease the processor usage without decreasing the performance, without changing bits relative to the case run without the mask domain option\&. The mask domain option acts to mask out regions that have zero ocean points (i\&.e\&., points that are all land) in both the ocean and sea ice models or mask out regions that have zero land points (i\&.e\&., points that are all ocean) in land model
+.SH "OPTIONS"
+.PP
+\fB\-\-grid_file\fR \fIgrid_file\fR
+.RS 4
+Specify the grid file to be used in the model run\&. There are three possible choices for the grid file\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+Old version of grid (contains field wet)\&. Old version of grid is only for model = ocean\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+solo mosaic grid which contains field gridfiles\&. It should be the ocean solo mosaic and ocean_topog file needs to be specified\&. This is only valid for model = ocean\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 3.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  3." 4.2
+.\}
+coupled mosaic grid which contains field lnd_mosaic\&. This is only valid for model = land\&.
+.RE
+.RE
+.PP
+\fB\-\-ocean_topog\fR \fItopog_file\fR
+.RS 4
+Specify the topography information for ocean mosaic\&. The field name of the topography is depth_tile# or depth when ntiles = 1, The topography data is positive down\&. This option is only for model = ocean\&.
+.RE
+.PP
+\fB\-\-min_pe\fR \fIpe_number\fR
+.RS 4
+Specify the smallest processor count to be checked\&.
+.RE
+.PP
+\fB\-\-max_pe\fR \fIpe_number\fR
+.RS 4
+Specify the largest processor count to be checked\&.
+.RE
+.PP
+\fB\-\-layout\fR \fIx_layout\fR,\fIy_layout\fR
+.RS 4
+Specify the layout to be checked\&. When layout is specified, \-\-min_pe and \-\-max_pe will be ignored\&.
+.RE
+.PP
+\fB\-\-halo\fR \fIhalo_size\fR
+.RS 4
+Specify the halo size in the ocean model\&. When there is no ocean points on a processor (including halo data), the processor will be masked out\&. Default value is 1\&.
+.RE
+.PP
+\fB\-\-sea_level\fR \fIsea_level\fR
+.RS 4
+Specify the sea level ( in meters ) and its value will be used to determine land/sea mask\&. When topography of a grid cell is less than sea level, this grid cell will be land, otherwise it will be ocean\&. Default value is 0
+.RE
+.PP
+\fB\-\-show_valid_only\fR
+.RS 4
+When set, only layouts valid with OBC are shown\&.
+.RE
+.PP
+\fB\-\-nobc\fR \fInum_open_bc\fR
+.RS 4
+Number of open boundary condition\&. Its value should be less than MAX_OBC (current is 4 )\&. Default value is 0\&.
+.RE
+.PP
+\fB\-\-direction\fR \fId(1),\&...,d(nobc)\fR
+.RS 4
+Open boundary direction\&. Each element value should be west, east, south or north\&.
+.RE
+.PP
+\fB\-\-is\fR \fIis(1),\&...,is(nobc)\fR
+.RS 4
+Starting i\-index for open boundary condition\&. The index is Fortran index\&.
+.RE
+.PP
+\fB\-\-ie\fR \fIie(1),\&...,ie(nobc)\fR
+.RS 4
+Ending i\-index for open boundary condition\&. The index is Fortran index\&.
+.RE
+.PP
+\fB\-\-js\fR \fIjs(1),\&...,js(nobc)\fR
+.RS 4
+Starting j\-index for open boundary condition\&. The index is Fortran index\&.
+.RE
+.PP
+\fB\-\-je\fR \fIje(1),\&...,je(nobc)\fR
+.RS 4
+Ending i\-index for open boundary condition\&. The index is Fortran index\&.
+.RE
+.PP
+\fB\-\-model\fR \fImodel\fR
+.RS 4
+Specify the component model\&. Its value could be
+\fIocean\fR
+or
+\fIland\fR\&. The default value is
+\fIocean\fR\&.
+.RE
+.SH "EXAMPLES"
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+Use mask domain in fully coupled model for ocean
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ check_mask \-\-grid_file ocean_mosaic\&.nc \e
+   \-\-ocean_topog ocean_topog\&.nc \e
+   \-\-min_pe 100 \-\-max_pe 200 \-\-model ocean
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This will create a list of mask_table with filename
+\fImask_table\&.n_mask\&.layout(1)Xlayout(2)\fR, where
+\fIn_mask\fR
+is the number of masked domain processors,
+\fIlayout(1)\fR
+is the x layout value and
+\fIlayout(2)\fR
+is the y layout value\&. For example the file "mask_table\&.9\&.18x10" has layout=(18,10) and 9 domain processor is masked out\&.
+.sp
+To use this file in a FMS run, place the mask_table file in the INPUT directory\&. Set ocean_model_nml layout variable to "layout(1),layout(2)", and the mask_table variable to "INPUT/mask_table_file"\&. Set the coupler_nml ocean_npes variable to (layout(1) x layout(2) \- n_mask)\&. For the "mask_table\&.9\&.18x10" file example, ocean_model_nml/layout = 18,10; ocean_model_nml/mask_table = "INPUT/mask_table\&.9\&.18x10"; and coupler_nml/ocean_npes = 171\&. (171 = 18*10\-9)\&.
+.if n \{\
+.sp
+.\}
+.RS 4
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBNote\fR
+.ps -1
+.br
+For coupled models using concurrent coupling, you may only wish to set ocean_model_nml variable mask_table, and not set ice_model_nml mask_table\&. The reason for avoiding the ice_model use of mask_table with fully coupled models is that, 1\&. the mask_table for the sea ice may not be necessary for performance enhancement in fully coupled models, and 2\&. most importantly, setting mask_table for sea ice complicates the layout for the ice model in fully coupled models\&.
+.sp .5v
+.RE
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+Use mask domain in sea\-ice model (baltic1 experiment, ocean, ice, atmosphere and land are all on the same grid)
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ check_mask \-\-grid_file baltic1_grid_spec\&.nc \e
+   \-\-min_pe 60 \-\-max_pe 80
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This will create a list of mask_table with filename mask_table\&.n_mask\&.layout(1)Xlayout(2)\&. For example mask_table\&.26\&.6x11 has layout=(6,11) and 26 domain processor is masked out\&. As in example 1, place the file in the INPUT directory, set ocean_model_nml/layout = 6,11, and ocean_model_nml/mask_table = "INPUT/mask_table\&.26\&.6x11"\&. Since this model has the ocean, ice, atmosphere and land on the same grid, set these same variables to the same value in ice_model_nml, atmos_model_nml, and land_model_nml\&. The experiment will run on 40 processors (6*11\-26)\&.
+.RE
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

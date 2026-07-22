@@ -1,0 +1,183 @@
+'\" t
+.\"     Title: make_vgrid
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "MAKE_VGRID" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+make_vgrid \- make vertical grids for an FMS model
+.SH "SYNOPSIS"
+.sp
+.nf
+make_vgrid \-\-nbnds \fInbnds\fR \-\-bnds \fIz(1),\&...,z(nbnds)\fR [options]
+.fi
+.SH "DESCRIPTION"
+.sp
+make_vgrid is used to make a vertical grid for an FMS model\&. It uses a piecewise monotonic shape preserving cubic\-spline algorithm to calculate the grid cell location\&. The output netCDF file contains information on the super grid with grid size equal to the model grid size multiplied by a refinement factor of two\&.
+.sp
+Two algorithms are provided for creating vertical grid: Monotonic cubic interpolation and the legacy algorithm that uses a cosine function to configure grid cell location\&. The monotonic cubic interpolation is developed by Russell Fiedler and the detail of the algorithm is explained in https://www\&.mathworks\&.com/content/dam/mathworks/mathworks\-dot\-com/moler/interp\&.pdf\&. More details of the algorithm is available in
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+F\&. N\&. Fritsch and R\&. E\&. Carlson, Monotone Piecewise Cubic Interpolation,
+\fISIAM Journal on Numerical Analysis\fR, 17 (1980), pp\&. 238\-246\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+D\&. Kahaner, C\&. Moler, and S\&. Nash,
+\fINumerical Methods and Software\fR, Prentice Hall, Englewood Cliffs, NJ, 1989\&.
+.RE
+.sp
+\fB\-\-nz\fR needs to be specified to use the monotonic cubic algorithm\&. The legacy algorithm is developed by Ron Pacanowski, and this older algorithm uses a cosine function to do the interpolation\&. \fB\-\-dbnds\fR needs to be specified to use the legacy algorithm\&. Since monotonic cubic interpolation is a higher order interpolation, it will produce smoother grid distance\&. It is strongly suggested to use the monotonic cubic interpolation by specifying argument \fB\-\-nz\fR\&.
+.SH "OPTIONS"
+.SS "Required Flags"
+.PP
+\fB\-\-nbnds\fR \fInbnds\fR
+.RS 4
+Specify number of vertical regions for varying resolution\&.
+.RE
+.PP
+\fB\-\-bnds\fR \fIz(1),\&...,z(nbnds)\fR
+.RS 4
+Specify boundaries for defining vertical regions of varying resolution\&.
+.RE
+.SS "Optional Flags"
+.PP
+\fB\-\-nz\fR \fInz(1),\&...,nz(nbnds\-1)\fR
+.RS 4
+Number of super grid points (double number of model grid points) for each vertical regions of varying resolution\&.
+.RE
+.PP
+\fB\-\-dbnds\fR \fIdbnds(1),\&...,dbnds(nbnds)\fR
+.RS 4
+Nominal resolution of depth regions\&.
+.RE
+.PP
+\fB\-\-stretch\fR \fIstretch\fR
+.RS 4
+stretching factor for last region\&. Default is 1 (no stretching)
+.RE
+.PP
+\fB\-\-grid_name\fR \fIgrid_name\fR
+.RS 4
+Specify the grid name\&. The output grid file name will be grid_name\&.nc\&. The default value is vertical_grid\&.
+.RE
+.PP
+\fB\-\-center\fR \fIcenter\fR
+.RS 4
+Specify the center location of grid\&. The valid entry will be
+\fInone\fR,
+\fIt_cell\fR
+or
+\fIc_cell\fR
+with default value
+\fInone\fR\&. The grid refinement is assumed to be 2 in x and y\-direction when center is not
+\fInone\fR\&.
+\fIc_cell\fR
+should be used for the grid used in MOM\&.
+.RE
+.SH "EXAMPLES"
+.SS "Example 1: Use monotonic cubic spline interpolation"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_vgrid \-\-nbnds 3 \-\-bnds 10,200,1000 \-\-nz 10,20
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+will make a grid file with 60 super grid cells, 30 model grid cells with refinement is 2\&.
+.sp
+In order to generate regions of constant resolution the user should specify 3 consecutive regions of constant resolution (only 2 for the first and last regions are required\&.)
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_vgrid \-\-nbnds 4 \-\-bnds 0,180,200,5000 \-\-nz 18,2,30 \-\-center c_cell
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+will have constant resolution in the top 200m\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_vgrid \-\-nbnds 6 \-\-bnds 0,100,120,200,220,5000 \-\-nz 20,2,8,2,30  \-\-center c_cell
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+will have constant resolution from 120m\-200m\&.
+.SS "Example 2: Use legacy algorithm"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+make_vgrid \-\-nbnds 3 \-\-bnds 0\&.,220\&.,5500\&. \-\-dbnds 10\&.,10\&.,367\&.14286 \-\-center c_cell
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+Will make a vertical grid similar to GFDL/CM2/ocn w/ 100 super grid cells\&.
+.SH "SEE ALSO"
+.sp
+\fBmake_hgrid\fR(1), \fBmake_topog\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

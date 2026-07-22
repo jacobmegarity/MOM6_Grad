@@ -1,0 +1,63 @@
+'\" t
+.\"     Title: transfer_to_mosaic_grid
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "TRANSFER_TO_MOSAIC_G" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+transfer_to_mosaic_grid \- transfer old grid files to the current mosaic grid
+.SH "SYNOPSIS"
+.sp
+.nf
+transfer_to_mosaic_grid \-\-input_file \fIinput_file\fR
+.fi
+.SH "DESCRIPTION"
+.sp
+Transfers previous version grid file (The grid file has field x_T\&.y_T ) into a mosaic grid\&. The input file could be a ocean only grid or a coupled grid\&.
+.SH "OPTIONS"
+.PP
+\fB\-\-input_file\fR \fIinput_file\fR
+.RS 4
+The file name of previous version grid\&.
+.RE
+.PP
+\fB\-\-rotate_poly\fR
+.RS 4
+Set to calculate polar polygon areas by calculating the area of a copy of the polygon, with the copy being rotated far away from the pole\&.
+.RE
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Vinod Kumar and Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

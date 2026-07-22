@@ -1,0 +1,530 @@
+'\" t
+.\"     Title: make_topog
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "MAKE_TOPOG" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+make_topog \- generate topography file for use in FMS models
+.SH "SYNOPSIS"
+.sp
+.nf
+make_topog \-\-mosaic \fImosaic_file\fR [options]
+.fi
+.SH "DESCRIPTION"
+.sp
+make_topog can generate topography for any mosaic\&. The output file will contains the topography for each tile in the mosaic\&. The field name in the output topography file will be \fIdepth_tile#\fR and it is positive down\&. The topography data will be defined on model grid, the model grid size will be super grid grid size divided by refinement (x_refine, y_refine, default is 2)\&. \fB\-\-mosaic\fR is a required option and all other options are optional, but some options are required depending on the choice of topog_type\&. Below specify the option (required or non\-required) needed for every kind of topography type\&. When topog_type (\fB\-\-topog_type\fR) is
+.PP
+\fIrealistic\fR
+.RS 4
+Remap the topography onto the current grid from some source data file\&.
+\fB\-\-topog_file\fR
+and
+\fB\-\-topog_field\fR
+must be specified\&.
+\fB\-\-min_depth\fR,
+\fB\-\-scale_factor\fR,
+\fB\-\-num_filter_pass\fR,
+\fB\-\-flat_bottom\fR,
+\fB\-\-fill_first_row\fR,
+\fB\-\-filter_topog\fR,
+\fB\-\-round_shallow\fR,
+\fB\-\-fill_shallow\fR,
+\fB\-\-deepen_shallow\fR,
+\fB\-\-smooth_topo_allow_deepening\fR,
+\fB\-\-vgrid_file\fR,
+\fB\-\-full_cell\fR,
+\fB\-\-dont_fill_isolated_cells\fR,
+\fB\-\-on_grid\fR,
+\fB\-\-dont_change_landmask\fR,
+\fB\-\-kmt_min\fR,
+\fB\-\-dont_adjust_topo\fR,
+\fB\-\-fraction_full_cell\fR,
+\fB\-\-dont_open_very_this_cell\fR,
+\fB\-\-min_thickness\fR
+are optional arguments\&.
+.RE
+.PP
+\fIrectangular_basin\fR
+.RS 4
+Constructing a rectangular basin with a flat bottom\&.
+\fB\-\-bottom_depth\fR
+are optional arguments\&. Set bottom_depth to 0 to get all land topography\&.
+.RE
+.PP
+\fIgaussian\fR
+.RS 4
+Construct gaussian bump on a sloping bottom\&.
+\fB\-\-bottom_depth\fR,
+\fB\-\-min_depth\fR,
+\fB\-\-gauss_amp\fR,
+\fB\-\-gauss_scale\fR,
+\fB\-\-slope_x\fR,
+\fB\-\-slope_y\fR
+are optional arguments\&.
+.RE
+.PP
+\fIbowl\fR
+.RS 4
+\fB\-\-bottom_depth\fR,
+\fB\-\-min_depth\fR,
+\fB\-\-bowl_south\fR,
+\fB\-\-bowl_north\fR,
+\fB\-\-bowl_west\fR,
+\fB\-\-bowl_east\fR
+are optional arguments\&.
+.RE
+.PP
+\fIidealized\fR
+.RS 4
+Generates an idealized not very realistic topography\&.
+\fB\-\-bottom_depth\fR,
+\fB\-\-min_depth\fR
+are optional arguments\&.
+.RE
+.PP
+\fIbox_channel\fR
+.RS 4
+Generate a box_channel topography\&. The integral of the grid box is a float bottom\&. The boundary of the grid box is land except points [jwest_south:jwest_north] and [ieast_south:ieast_north]\&.
+\fB\-\-jwest_south\fR,
+\fB\-\-jwest_north\fR,
+\fB\-\-ieast_south\fR
+and
+\fB\-\-ieast_north\fR
+need to be specified\&.
+\fB\-\-bottom_depth\fR
+are optional arguments\&.
+.RE
+.PP
+\fIdome\fR
+.RS 4
+Similar (not identical) to DOME configuration of Legg et\&.al\&., Ocean Modelling (2006) (https://doi\&.org/10\&.1016/j\&.ocemod\&.2004\&.11\&.006)\&.
+\fB\-\-dome_slope\fR,
+\fB\-\-dome_bottom\fR,
+\fB\-\-dome_embayment_west\fR,
+\fB\-\-dome_embayment_east\fR,
+\fB\-\-dome_embayment_south\fR
+and
+\fB\-\-dome_embayment_depth\fR
+are optional arguments\&.
+.RE
+.SH "OPTIONS"
+.PP
+\fB\-\-mosaic\fR \fImosaic_file\fR
+.RS 4
+Specify the mosaic file where topography data located\&.
+.RE
+.PP
+\fB\-\-topog_type\fR \fItopog_type\fR
+.RS 4
+Specify type of topography\&. Its value can be
+\fIrealistic\fR,
+\fIrectangular_basin\fR,
+\fIgaussian\fR,
+\fIbowl\fR
+or
+\fIidealized\fR\&. The default value is
+\fIrealistic\fR\&.
+.RE
+.PP
+\fB\-\-x_refine\fR \fIrefinement\fR
+.RS 4
+Specify the refinement ratio of model grid vs super grid ins x\-direction\&. default value 2\&.
+.RE
+.PP
+\fB\-\-y_refine\fR \fIrefinement\fR
+.RS 4
+Specify the refinement ratio of model grid vs super grid ins y\-direction\&. default value 2\&.
+.RE
+.PP
+\fB\-\-topog_file\fR \fItopog_file\fR
+.RS 4
+Specify name of topography file (e\&.g\&. scripps, navy_topo, \&...)
+.RE
+.PP
+\fB\-\-topog_field\fR \fItopog_field\fR
+.RS 4
+Specify name of topography field name in topog_file\&.
+.RE
+.PP
+\fB\-\-bottom_depth\fR \fIdepth\fR
+.RS 4
+Specify maximum depth (or bottom depth) of ocean\&. default value is 5000 meter\&.
+.RE
+.PP
+\fB\-\-min_depth\fR \fIdepth\fR
+.RS 4
+Specify minimum depth of ocean\&. default value is 10 meter\&.
+.RE
+.PP
+\fB\-\-scale_factor\fR \fIfactor\fR
+.RS 4
+Specify scaling factor for topography data (e\&.g\&. \-1 to flip sign or 0\&.01 to convert from centimeters)\&. default value is 1\&.
+.RE
+.PP
+\fB\-\-num_filter_pass\fR \fInumber\fR
+.RS 4
+Specify number of passes of spatial filter default value is 1\&.
+.RE
+.PP
+\fB\-\-gauss_amp\fR \fIheight\fR
+.RS 4
+Specify height of gaussian bump as percentage of ocean depth\&. default value is 0\&.5\&.
+.RE
+.PP
+\fB\-\-gauss_scale\fR \fIwidth\fR
+.RS 4
+Specify width of gaussian bump as percentage e of basin width\&. Default value is 0\&.25\&.
+.RE
+.PP
+\fB\-\-slope_x\fR \fIslope\fR
+.RS 4
+Specify rise of the ocean floor to the east for the gaussian bump\&. Default value is 0\&.
+.RE
+.PP
+\fB\-\-slope_y\fR \fIslope\fR
+.RS 4
+Specify rise of the ocean floor to the north for the gaussian bump\&. Default value is 0\&.
+.RE
+.PP
+\fB\-\-bowl_south\fR \fIboundary\fR
+.RS 4
+Specify southern boundary of Winton bowl\&. Default value is 60\&.
+.RE
+.PP
+\fB\-\-bowl_north\fR \fIboundary\fR
+.RS 4
+Specify northern boundary of Winton bowl\&. Default value is 70\&.
+.RE
+.PP
+\fB\-\-bowl_west\fR \fIboundary\fR
+.RS 4
+Specify western boundary of Winton bowl\&. Default value is 0\&.
+.RE
+.PP
+\fB\-\-bowl_east\fR \fIboundary\fR
+.RS 4
+Specify eastern boundary of Winton bowl\&. Default value is 20\&.
+.RE
+.PP
+\fB\-\-fill_first_row\fR
+.RS 4
+Make first row of ocean model all land points for ice model\&.
+.RE
+.PP
+\fB\-\-filter_topog\fR
+.RS 4
+Apply filter to topography\&.
+.RE
+.PP
+\fB\-\-round_shallow\fR
+.RS 4
+Make cells land if depth is less than 1/2 minimum depth, otherwise make ocean\&.
+.RE
+.PP
+\fB\-\-fill_shallow\fR
+.RS 4
+Make cells less than minimum depth land\&.
+.RE
+.PP
+\fB\-\-deepen_shallow\fR
+.RS 4
+Make cells less than minimum depth equal to minimum depth\&.
+.RE
+.PP
+\fB\-\-smooth_topo_allow_deepening\fR
+.RS 4
+Allow filter to deepen cells\&.
+.RE
+.PP
+\fB\-\-output\fR \fIoutput_file\fR
+.RS 4
+The created netcdf file that contains mosaic topography\&. Default value is
+\fItopog\&.nc\fR
+.RE
+.PP
+\fB\-\-jwest_south\fR \fIindex\fR
+.RS 4
+Specify the starting j\-index on the west boundary of the box channel\&.
+.RE
+.PP
+\fB\-\-jwest_north\fR \fIindex\fR
+.RS 4
+Specify the ending j\-index on the west boundary of the box channel\&.
+.RE
+.PP
+\fB\-\-jeast_south\fR \fIindex\fR
+.RS 4
+Specify the starting j\-index on the east boundary of the box channel\&.
+.RE
+.PP
+\fB\-\-jeast_north\fR \fIindex\fR
+.RS 4
+Specify the ending j\-index on the east boundary of the box channel\&.
+.RE
+.PP
+\fB\-\-dome_slope\fR \fIslope\fR
+.RS 4
+Slope for the dome configuration\&. Default = 0\&.01
+.RE
+.PP
+\fB\-\-dome_bottom\fR \fIdepth\fR
+.RS 4
+Bottom of the dome configuration\&. Default=3600\&.0
+.RE
+.PP
+\fB\-\-dome_embayment_west\fR \fIedge\fR
+.RS 4
+Western edge of dome embayment\&. Default=19\&.0
+.RE
+.PP
+\fB\-\-dome_embayment_east\fR \fIedge\fR
+.RS 4
+Eastern edge of dome embayment\&. Default=21\&.0
+.RE
+.PP
+\fB\-\-dome_embayment_south\fR \fIedge\fR
+.RS 4
+Southern edge of dome embayment\&. Default=69\&.0
+.RE
+.PP
+\fB\-\-dome_embayment_depth\fR \fIdepth\fR
+.RS 4
+Depth of the embayment\&. Default=600\&.0
+.RE
+.PP
+\fB\-\-vgrid_file\fR \fIvgrid_file\fR
+.RS 4
+Specify the vertical grid file\&. When vgrid_file is specified, number of levels will be written out and topography could be adjusted when set
+\fB\-\-dont_adjust_topo\fR
+(remove_isolated_cells, restrict_partial_cells and enforce_min_depth) is not set\&.
+.RE
+.PP
+\fB\-\-flat_bottom\fR
+.RS 4
+Generate flat bottom over ocean points when specified\&.
+.RE
+.PP
+\fB\-\-full_cell\fR
+.RS 4
+Do not generate partial bottom cells when specified\&.
+.RE
+.PP
+\fB\-\-dont_fill_isolated_cells\fR
+.RS 4
+Do not allow non\-advective tracer cells (strongly recommended) when it is not set\&.
+.RE
+.PP
+\fB\-\-dont_change_landmask\fR
+.RS 4
+Do not change land/sea mask when filling isolated cells when specified\&.
+.RE
+.PP
+\fB\-\-kmt_min\fR \fInumber\fR
+.RS 4
+Minimum number of vertical levels\&. default = 2\&.
+.RE
+.PP
+\fB\-\-dont_adjust_topo\fR
+.RS 4
+Topography will not be adjusted when it is set\&. When it is not set, adjust topography (enforce_min_depth, remove_isolated_cells, restrict_partial_cells)\&. Strongly recommend not setting this option
+.RE
+.PP
+\fB\-\-fraction_full_cell\fR \fIfraction\fR
+.RS 4
+Fraction of the associated full cell that a corresponding partial cell thickness is no smaller than\&. That is, we maintain partial_cell_min_dht(i,j,k) = fraction_full_cell*full_cell_dzt(k)\&. If fraction_full_cell=0\&.0, then partial_cell_min_dht = min(zw(1), 50\&.0)\&. default is 0\&.2\&.
+.RE
+.PP
+\fB\-\-dont_open_very_this_cell\fR
+.RS 4
+When it is not set, check which change is larger, opening or closing the cell, and to do that with smaller effect in depth_t\&.
+.RE
+.PP
+\fB\-\-min_thickness\fR \fIthickness\fR
+.RS 4
+Minimum vertical thickness allowed\&. with default value 0\&.1\&. Increase or decrease this number as needed\&.
+.RE
+.PP
+\fB\-\-rotate_poly\fR
+.RS 4
+Set to calculate polar polygon areas by calculating the area of a copy of the polygon, with the copy being rotated far away from the pole\&.
+.RE
+.PP
+\fB\-\-on_grid\fR
+.RS 4
+Assume that the topography is already on the model grid\&. This prevents interpolation which especially on fine grain resolution smears out the topography\&.
+.RE
+.PP
+\fB\-\-help\fR
+.RS 4
+Print out this message and then exit\&.
+.RE
+.PP
+\fB\-\-verbose\fR
+.RS 4
+Will print out running time message when this option is set\&. Otherwise the run will be silent when there is no error\&.
+.RE
+.SH "EXAMPLES"
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+Generate
+\fIrealistic\fR
+topography
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_topog \-\-mosaic mosaic\&.nc \-\-topog_type realistic \e
+    \-\-topog_file /archive/fms/mom4/input_data/OCCAM_p5degree\&.nc \e
+    \-\-topog_field TOPO \-\-scale_factor \-1
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+Generate
+\fIrectangular_basin\fR
+topography (with uniform topography 200 meters)\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_topog \-\-mosaic mosaic\&.nc \-\-topog_type  rectangular_basin \e
+    \-\-bottom_depth 200
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 3.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  3." 4.2
+.\}
+Generate
+\fIbox_channel\fR
+topography (with flat bottom topography 5000 meters)\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_topog \-\-mosaic mosaic\&.nc \-\-topog_type  box_channel \e
+    \-\-jwest_south 20 \-\-jwest_north 40 \-\-jeast_south 30 \e
+    \-\-jeast_north 60 \-\-bottom_depth 5000
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 4.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  4." 4.2
+.\}
+Generate
+\fIbowl\fR
+topography
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_topog \-\-mosaic ocean_mosaic\&.nc \-\-topog_type bowl \e
+    \-\-bottom_depth 5500
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 5.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  5." 4.2
+.\}
+Generate
+\fIdome\fR
+topography
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_topog \-\-mosaic ocean_mosaic\&.nc \-\-topog_type dome \e
+    \-\-dome_slope 0\&.01 \-\-dome_embayment_south 69 \e
+    \-\-dome_embayment_west 19\&.25 \-\-dome_embayment_east 21\&.25 \e
+    \-\-dome_bottom 5500
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.SH "SEE ALSO"
+.sp
+\fBmake_hgrid\fR(1), \fBmake_vgrid\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

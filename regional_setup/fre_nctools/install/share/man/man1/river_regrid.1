@@ -1,0 +1,104 @@
+'\" t
+.\"     Title: river_regrid
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "RIVER_REGRID" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+river_regrid \- remap river network from a global regular lat\-lon to another grid
+.SH "SYNOPSIS"
+.sp
+.nf
+river_regrid \-\-mosaic \fImosaic_grid\fR \-\-river_src \fIriver_src_file\fR [OPTIONS]
+.fi
+.SH "DESCRIPTION"
+.sp
+river_regrid will remap river network data from global regular lat\-lon grid onto any other grid (includes regular lat\-lon grid and cubic grid), which is specified through option \fB\-\-mosaic\fR\&. The river network source data is specified through option \fB\-\-river_src\fR\&.
+.SH "OPTIONS"
+.PP
+\fB\-\-mosaic\fR \fImosaic_grid\fR
+.RS 4
+Specify the mosaic file of destination grid\&. This mosaic file should be a coupler mosaic file, which contains link to land solo mosaic and the exchange grid file\&.
+.RE
+.PP
+\fB\-\-river_src\fR \fIriver_src_file\fR
+.RS 4
+specify the river network source data file\&. The data is assumed on regular lat\-lon grid and the longitude is assumed from 0 to 360 degree and latitude is assumed from \-90 to 90 degree\&.
+.RE
+.PP
+\fB\-\-output\fR \fIoutput_file\fR
+.RS 4
+specify the output file base name\&. the suffix
+\fI\&.nc\fR
+should not be included in the output_file\&. The default value is river_output\&. For one tile mosaic, the actual result will be $output_file\&.nc\&. For multiple tile mosaic, the result will be
+\fI$output\&.tile#\&.nc\fR\&.
+.RE
+.PP
+\fB\-\-land_thresh\fR \fIland_thresh\fR
+.RS 4
+Any grid cell with land fraction greater than 1\-land_thresh will have land fraction = 1\&. Default value is 0\&.
+.RE
+.PP
+\fB\-\-min_frac\fR \fImin_frac\fR
+.RS 4
+Any grid cell with land fraction less than min_frac will have land fraction = 0\&.
+.RE
+.PP
+\fB\-\-read_land_mask\fR
+.RS 4
+Read the land fraction from file land_mask\&.tile#\&.nc if it is specified\&. If not, read the exchange grid and compute the land fraction\&. It is recommended to set this option when atmosphere grid is a nested grid\&.
+.RE
+.SH "EXAMPLES"
+.sp
+Regrid the river network in the river_network_mrg_0\&.5deg_ad3nov_0\&.nc file on the the grid specified by the grid_spec\&.nc file\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ river_regrid \-\-mosaic grid_spec\&.nc \-\-river_srr \e
+  river_network_mrg_0\&.5deg_ad3nov_0\&.125\&.nc \-\-land_thresh 1\&.e\-4 \e
+  \-\-min_frac 0
+.fi
+.if n \{\
+.RE
+.\}
+.SH "SEE ALSO"
+.sp
+\fBmake_coupler_mosaic\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

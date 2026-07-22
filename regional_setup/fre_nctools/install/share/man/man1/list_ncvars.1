@@ -1,0 +1,155 @@
+'\" t
+.\"     Title: list_ncvars
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "LIST_NCVARS" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+list_ncvars \- list variables from a netCDF file
+.SH "SYNOPSIS"
+.sp
+.nf
+list_ncvars < <INPUT_NML>
+.fi
+.SH "DESCRIPTION"
+.sp
+list the variables from a set of netCDF files, based on the options provided\&. Dimension variables are not printed\&. The record dimension is not counted towards the dimension rank for non\-static variables\&.
+.sp
+Variables that end with "_T1", "_T2", and "_DT", and variables that contain only character arrays are skipped\&.
+.SH "OPTIONS"
+.PP
+\fIINPUT_NML\fR
+.RS 4
+A Fortran namelist passed in from stdin with the name "input", with the variables:
+.RE
+.TS
+allbox tab(:);
+lt lt
+lt lt
+lt lt
+lt lt
+lt lt
+lt lt
+lt lt
+lt lt.
+T{
+.sp
+filename
+T}:T{
+.sp
+CHARACTER(len=NF90_MAX_NAME)
+T}
+T{
+.sp
+list_static
+T}:T{
+.sp
+LOGICAL
+T}
+T{
+.sp
+list_nonstatic
+T}:T{
+.sp
+LOGICAL
+T}
+T{
+.sp
+var0d
+T}:T{
+.sp
+LOGICAL
+T}
+T{
+.sp
+var1d
+T}:T{
+.sp
+LOGICAL
+T}
+T{
+.sp
+var2d
+T}:T{
+.sp
+LOGICAL
+T}
+T{
+.sp
+var3d
+T}:T{
+.sp
+LOGICAL
+T}
+T{
+.sp
+var4d
+T}:T{
+.sp
+LOGICAL
+T}
+.TE
+.sp 1
+.SH "EXAMPLE"
+.sp
+Print all static, 1\-d variables in netCDF file "file\&.nc"
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+list_ncvars <<EOF
+ &input
+   filename = \fIfile\&.nc\fR,
+   list_static = \&.true\&.,
+   list_nonstatic = \&.false\&.,
+   var0d = \&.false\&.,
+   var1d = \&.true\&.,
+   var2d = \&.false\&.,
+   var3d = \&.false\&.,
+   var4d = \&.false\&.,
+ &end
+EOF
+.fi
+.if n \{\
+.RE
+.\}
+.SH "SEE ALSO"
+.sp
+\fBlist_ncvars\&.csh\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Bruce Wyman
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

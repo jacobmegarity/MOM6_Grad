@@ -1,0 +1,223 @@
+'\" t
+.\"     Title: remap_land
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "REMAP_LAND" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+remap_land \- remap land restart file from between mosaic grids
+.SH "SYNOPSIS"
+.sp
+.nf
+remap_land \-\-src_mosaic src_mosaic \-\-src_restart src_restart
+           \-\-dst_mosaic dst_mosaic \-\-dst_restart dst_restart
+           \-\-dst_cold_restart dst_cold_restart
+           \-\-land_src_restart land_src_restart
+           \-\-land_dst_cold_restart land_dst_cold_restart
+           [\-\-remap_file remap_file] [\-\-print_memory]
+.fi
+.SH "DESCRIPTION"
+.sp
+remap_land remap land restart file from one mosaic grid to another mosaic grid\&.
+.SH "OPTIONS"
+.PP
+\fB\-\-src_mosaic\fR \fIsrc_mosaic\fR
+.RS 4
+specify the source mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&.
+.RE
+.PP
+\fBdst_mosaic\fR \fIdst_mosaic\fR
+.RS 4
+specify the destination mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&.
+.RE
+.PP
+\fBsrc_restart\fR \fIsrc_restart\fR
+.RS 4
+specify the source restart file\&.
+.RE
+.PP
+\fBdst_restart\fR \fIdst_restart\fR
+.RS 4
+specify the restart file to be generated on destination grid\&.
+.RE
+.PP
+\fBdst_cold_restart\fR \fIfile\fR
+.RS 4
+specify the cold restart file destination grid\&. This is the input file\&. The dst_cold_restart_file could be obtained by running the experiment for 1 day with \-\-dst_mosaic using cold restart\&.
+.RE
+.PP
+\fBfile_type\fR \fIfile_type\fR
+.RS 4
+specify file type\&. Its value could be
+\fIland\fR,
+\fIcana\fR,
+\fIsnow\fR,
+\fIglac\fR,
+\fIlake\fR,
+\fIsoil\fR
+or
+\fIvegn\fR\&. when file_type is
+\fIcana\fR
+or
+\fIsnow\fR, need to specify \-\-land_src_restart and \-\-land_cold_restart
+.RE
+.PP
+\fBland_src_restart\fR \fIfile\fR
+.RS 4
+specify the source file of land\&.res\&.nc\&. It is required when the restart file is snow\&.res or cana\&.res
+.RE
+.PP
+\fBland_dst_cold_restart\fR \fIfile\fR
+.RS 4
+specify the destination file of land\&.res\&.nc\&. It is required when the restart file is snow\&.res or cana\&.res
+.RE
+.PP
+\fBremap_file\fR \fIremap_file\fR
+.RS 4
+specify the file name that saves remapping information\&. If remap_file is specified and the file does not exist, remapping information will be calculated and stored in remap_file\&. If remap_file is specified and the file exists, remapping information will be read from remap_file\&.
+.RE
+.PP
+\fB\-\-print_memory\fR
+.RS 4
+debug memory usage when it is set
+.RE
+.SH "EXAMPLES"
+.sp
+In this example, we will remap land restart files from C192 mosaic onto C384 mosaic\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+Run model with C384 grid using cold restart for land\&. This generates dst_cold_restart files\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+Create remapping file and remap land\&.res file\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ remap_land \-\-file_type land \-\-src_mosaic C192_mosaic\&.nc \e
+   \-\-dst_mosaic c384_mosaic\&.nc \-\-src_restart src_restart/land\&.res \e
+   \-\-dst_restart dst_restart/land\&.res \e
+   \-\-dst_cold_restart dst_cold_restart/land\&.res \e
+   \-\-remap_file remap_file_C192_to_C384 \-\-print_memory
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 3.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  3." 4.2
+.\}
+Remap soil, snow, cana, glac, lake, vegn1, vegn2\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+for type in soil snow cana glac lake vegn1 vegn2
+do
+   if [ "$type" = "vegn1" \-o "$type" = "vegn2" ]
+   then
+      filetype=\*(Aqvegn\*(Aq
+   else
+      filetype=$type
+   fi
+   remap_land \-\-file_type $filetype \-\-src_mosaic C192_mosaic\&.nc \e
+      \-\-dst_mosaic c384_mosaic\&.nc \-\-src_restart src_restart/$type\&.res \e
+      \-\-dst_restart dst_restart/$type\&.res \e
+      \-\-dst_cold_restart dst_cold_restart/$type\&.res \e
+      \-\-land_src_restart src_restart/land\&.res \e
+      \-\-land_cold_restart dst_cold_restart/land\&.res \e
+      \-\-remap_file remap_file_C192_to_C384 \e
+      \-\-print_memory
+done
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 4.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  4." 4.2
+.\}
+Remap static_vegn if needed
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ remap_land \-\-file_type vegn \-\-src_mosaic C192_mosaic\&.nc \e
+      \-\-dst_mosaic c384_mosaic\&.nc \-\-src_restart src_restart/static_vegn \e
+      \-\-dst_restart dst_restart/static_vegn \e
+      \-\-dst_cold_restart dst_cold_restart/vegn1\&.res \e
+      \-\-land_src_restart src_restart/land\&.res \e
+      \-\-land_cold_restart dst_cold_restart/land\&.res \e
+      \-\-remap_file remap_file_C192_to_C384 \e
+      \-\-print_memory
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

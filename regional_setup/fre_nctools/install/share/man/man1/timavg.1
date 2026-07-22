@@ -1,0 +1,114 @@
+'\" t
+.\"     Title: timavg
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "TIMAVG" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+timavg \- Average variables in a netCDF file over the time axis
+.SH "SYNOPSIS"
+.sp
+.nf
+timavg [\-a] [\-b] [\-d] [\-m] \-o \fIofile\fR \fIfile\fR [\fIfile\fR \&...]
+.fi
+.SH "DESCRIPTION"
+.sp
+timavg calls the Fortran program \fItime_average\fR to calculate an average for variables stored in a netCDF file over the time axis\&.
+.SH "OPTIONS"
+.PP
+\fB\-a\fR
+.RS 4
+Ignore "average information does not agree" errors\&.
+.RE
+.PP
+\fB\-b\fR
+.RS 4
+Adds time axis bounds and cell methods (CF convention)
+.RE
+.PP
+\fB\-d\fR
+.RS 4
+Turns on command echo (for debugging)\&.
+.RE
+.PP
+\fB\-m\fR
+.RS 4
+Average time (instead of end time) for t\-axis values
+.RE
+.PP
+\fB\-W\fR
+.RS 4
+Suppress warning messages (use with caution)\&.
+.RE
+.PP
+\fB\-w\fR \fIweight\fR
+.RS 4
+Minimum fraction of missing data needed for valid data\&. Defaults to 0\&.0\&.
+.RE
+.PP
+\fB\-o\fR \fIofile\fR
+.RS 4
+Name of the output file\&. Defaults to
+\fItimavg\&.nc\fR\&.
+.RE
+.PP
+\fB\-z\fR \fIlevel\fR
+.RS 4
+If using NetCDF4, use deflation level\&. Defaults to input file settings (\-1)\&.
+.RE
+.PP
+\fB\-s\fR \fI1|0\fR
+.RS 4
+If using NetCDF4, use shuffle if 1 and don\(cqt use if 0\&. Defaults to input file settings (\-1)\&.
+.RE
+.PP
+\fB\-h\fR
+.RS 4
+Display this help and exit\&.
+.RE
+.PP
+\fB\-V\fR
+.RS 4
+Output version information and exit\&.
+.RE
+.sp
+\fIfile\fR [\fIfile\fR \&...] list netcdf files, each file will be a time record in the output file (the files should be in chronological order)
+.SH "SEE ALSO"
+.sp
+time_average(1), netcdf(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Aleksey Yakovelv and Seth Underwood
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

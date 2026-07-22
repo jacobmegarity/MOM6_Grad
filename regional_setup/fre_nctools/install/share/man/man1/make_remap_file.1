@@ -1,0 +1,94 @@
+'\" t
+.\"     Title: make_remap_file
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "MAKE_REMAP_FILE" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+make_remap_file \- create cubic sphere grid remap file
+.SH "SYNOPSIS"
+.sp
+.nf
+make_remap_file  \-\-input_mosaic \fIinput_mosaic\fR \-\-output_mosaic \fIoutput_mosaic\fR
+    \-\-remap_file \fIremap_file\fR [\-\-interp_method \fImethod\fR]
+.fi
+.SH "DESCRIPTION"
+.sp
+make_remap_file creates a remap file from cubic sphere grid to cubic sphere grid\&. The ratio of grid size of input and output grid must be integer\&. The purpose of this tool is to create remap file on single processor for very high resolution grid (It will large processor count and long time to create such file)\&. Currently this tool can only remap file for data on grid cell center\&.
+.SH "OPTIONS"
+.PP
+\fB\-\-input_mosaic\fR \fIinput_mosaic\fR
+.RS 4
+Specify the input mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&.
+.RE
+.PP
+\fB\-\-output_mosaic\fR \fIoutput_mosaic\fR
+.RS 4
+Specify the output mosaic information\&. This file contains list of tile files which specify the grid information for each tile\&. If output_mosaic is not specified, nlon and nlat must be specified\&.
+.RE
+.PP
+\fB\-\-remap_file\fR \fIremap_file\fR
+.RS 4
+Specify the file name that saves remapping information\&. If remap_file is specified and the file does not exist, remapping information will be calculated ans stored in remap_file\&. If remap_file is specified and the file exists, remapping information will be read from remap_file\&.
+.RE
+.PP
+\fB\-\-interp_method\fR \fIinterp_method\fR
+.RS 4
+Specify the remapping algorithm to be used\&. Default is
+\fIconserve_order1\fR\&. Currently only
+\fIconserve_order1\fR,
+\fIconserve_order2\fR
+remapping scheme are implemented in this tool\&.
+.RE
+.SH "EXAMPLES"
+.sp
+Remap scalar and vector data onto different grid resolutions
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_remap_file \-\-input_mosaic C3072_mosaic\&.nc \e
+    \-\-output_mosaic C6144_mosaic\&.nc
+    \-\-remap_file remap_C3072_to_C6144\&.nc \e
+    \-\-interp_method conserve_order2fregrid
+.fi
+.if n \{\
+.RE
+.\}
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

@@ -1,0 +1,89 @@
+'\" t
+.\"     Title: make_quick_mosaic
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "MAKE_QUICK_MOSAIC" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+make_quick_mosaic \- Generate a complete FMS coupled grid
+.SH "SYNOPSIS"
+.sp
+.nf
+make_quick_mosaic \-\-input_mosaic \fIinput_mosaic_file\fR [OPTIONS]
+.fi
+.SH "DESCRIPTION"
+.sp
+make_quick_mosaic generate a complete grid a FMS coupler\&. When \fB\-\-ocean_topog\fR is not specified, it takes a coupled mosaic as input_mosaic\&. Otherwise it takes a solo mosaic as input_mosaic\&. The atmosphere, ocean and land grid will be the same\&. The land/sea mask will be decided by the land/sea mask of input_mosaic if ocean_topog is not specified, otherwise by the ocean_topog file\&.
+.SH "OPTIONS"
+.SS "Required"
+.PP
+\fB\-\-input_mosaic\fR \fIinput_mosaic_file\fR
+.RS 4
+Specify the input mosaic file name\&.
+.RE
+.SS "Optional"
+.PP
+\fB\-\-mosaic_name\fR \fIoutput_mosaic_file\fR
+.RS 4
+Coupler mosaic name\&. The output coupler mosaic file will be mosaic_name\&.nc\&. default value is
+\fIquick_mosaic\fR
+.RE
+.PP
+\fB\-\-ocean_topog\fR \fIocean_topog_file\fR
+.RS 4
+Ocean topography file\&.
+.RE
+.PP
+\fB\-\-sea_level\fR \fIsea_level\fR
+.RS 4
+Specify the sea level (in meters) and its value will be used to determine land/sea mask\&. When topography of a grid cell is less than sea level, this grid cell will be land, otherwise it will be ocean\&. Default value is 0\&.
+.RE
+.PP
+\fB\-\-land_frac_file\fR \fIfrac_file\fR
+.RS 4
+Land fraction file\&.
+.RE
+.PP
+\fB\-\-land_frac_field\fR \fIfrac_field\fR
+.RS 4
+Land fraction field\&.
+.RE
+.SH "SEE ALSO"
+.sp
+\fBmake_solo_mosaic\fR(1), \fBmake_coupler_mosaic\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

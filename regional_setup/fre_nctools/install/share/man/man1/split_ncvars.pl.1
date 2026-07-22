@@ -1,0 +1,108 @@
+'\" t
+.\"     Title: split_ncvars.pl
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "SPLIT_NCVARS\&.PL" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+split_ncvars.pl \- Extract variables from a netCDF file into their own file
+.SH "SYNOPSIS"
+.sp
+.nf
+split_ncvars\&.pl [\-d] [\-l] [\-i \fIin_dir\fR] [\-o \fIout_dir\fR] [\-f \fIfile\fR] [\-v \fIvars\fR] \fIfile\fR [\fIfile\fR \&...]
+.fi
+.SH "DESCRIPTION"
+.sp
+Split NetCDF variables contained in a single netCDF file, or a time series of files, into their own file\&.
+.SH "OPTIONS"
+.PP
+\fB\-l\fR, \fB\-\-log\fR
+.RS 4
+Include readme log in output directory\&.
+.RE
+.PP
+\fB\-V\fR, \fB\-\-verbose\fR
+.RS 4
+Increases the verbosity of the messages\&. Can be listed multiple times\&.
+.RE
+.PP
+\fB\-c\fR, \fB\-\-cmip\fR
+.RS 4
+CMIP option\&. time average info variable not written\&.
+.RE
+.PP
+\fB\-p\fR, \fB\-\-ps\fR
+.RS 4
+Includes the ps variable in output files that will be zInterpolated\&.
+.RE
+.PP
+\fB\-i\fR, \fB\-\-idir\fR \fIidir\fR
+.RS 4
+Input (archive) directory path\&.
+.RE
+.PP
+\fB\-o\fR, \fB\-\-odir\fR \fIodir\fR
+.RS 4
+Output directory path\&.
+.RE
+.PP
+\fB\-f\fR, \fB\-\-onefile\fR \fIfile\fR
+.RS 4
+One file output option\&. File is the name of the output file\&. This option must be used with \-v option\&.
+.RE
+.PP
+\fB\-v\fR, \fB\-\-vars\fR \fIvars\fR
+.RS 4
+Comma separated list of variables\&.
+.RE
+.PP
+\fB\-h\fR, \fB\-\-help\fR
+.RS 4
+Display this help and exit\&.
+.RE
+.PP
+\fB\-\-version\fR
+.RS 4
+Output version information and exit\&.
+.RE
+.PP
+\fIfiles\fR
+.RS 4
+List of netCDF files in directory idir\&. The files must be in chronological order\&.\en\en";
+.RE
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Bruce Wyman
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.

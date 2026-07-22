@@ -1,0 +1,158 @@
+'\" t
+.\"     Title: make_solo_mosaic
+.\"    Author: [see the "AUTHORS" section]
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 07/21/2026
+.\"    Manual: FRE Utility
+.\"    Source: FRE 2026.01
+.\"  Language: English
+.\"
+.TH "MAKE_SOLO_MOSAIC" "1" "07/21/2026" "FRE 2026\&.01" "FRE Utility"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+make_solo_mosaic \- Generate mosaic information
+.SH "SYNOPSIS"
+.sp
+.nf
+make_solo_mosaic \-\-num_tiles ntiles \-\-dir directory [options]
+.fi
+.SH "DESCRIPTION"
+.sp
+make_solo_mosaic generates Mosaic information between tiles\&. The mosaic information includes: list of tile files, list of contact region specified by index, contact type\&.
+.SH "OPTIONS"
+.SS "Required"
+.PP
+\fB\-\-num_tiles\fR \fIntiles\fR
+.RS 4
+Number of tiles in the mosaic\&.
+.RE
+.PP
+\fB\-\-dir\fR \fIdirectory\fR
+.RS 4
+The directory that contains all the tile grid file\&.
+.RE
+.SS "Optional"
+.PP
+\fB\-\-mosaic_name\fR \fIname\fR
+.RS 4
+Mosaic name\&. The output file will be mosaic_name\&.nc\&. default is
+\fImosaic\fR\&.
+.RE
+.PP
+\fB\-\-tile_file\fR \fItile_file\fR
+.RS 4
+Grid file name of all tiles in the mosaic\&. The file name should be relative file name (exclude the absolute file path)\&. The absolute file path will be dir/tile_file\&. If this option is not specified, the tile_file will be
+\fIhorizontal_grid\&.tile#\&.nc\fR
+.RE
+.PP
+\fB\-\-periodx\fR \fInumber\fR
+.RS 4
+Specify the period in x\-direction of mosaic\&. Default value is 0 (not periodic)\&.
+.RE
+.PP
+\fB\-\-periody\fR \fInumber\fR
+.RS 4
+Specify the period in y\-direction of mosaic\&. Default value is 0 (not periodic)\&.
+.RE
+.SH "EXAMPLES"
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 1.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  1." 4.2
+.\}
+Create solo mosaic for tripolar grid (grid file name is ocean_grid\&.nc)\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_solo_mosaic \-\-num_tiles 1 \-\-dir \&./ \-\-mosaic_name ocean_mosaic \e
+    \-\-tile_file ocean_hgrid\&.nc \-\-periodx 360
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 2.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  2." 4.2
+.\}
+Create solo mosaic for torus\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_solo_mosaic \-\-num_tiles 1 \-\-dir \&./ \e
+    \-\-mosaic_name ocean_mosaic \-\-tile_file ocean_hgrid\&.nc \e
+    \-\-periodx 360 \-\-periody 360
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04' 3.\h'+01'\c
+.\}
+.el \{\
+.sp -1
+.IP "  3." 4.2
+.\}
+Create solo mosaic for C48 grid\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ make_solo_mosaic \-\-num_tiles 6 \-\-dir \&./ \-\-mosaic C48_mosaic \e
+    \-\-tile_file C48_grid\&.tile1\&.nc,C48_grid\&.tile2\&.nc,C48_grid\&.tile3\&.nc,C48_grid\&.tile4\&.nc,C48_grid\&.tile5\&.nc,C48_grid\&.tile6\&.nc
+.fi
+.if n \{\
+.RE
+.\}
+.RE
+.SH "SEE ALSO"
+.sp
+\fBmake_coupler_mosaic\fR(1)
+.SH "BUGS"
+.sp
+Open bug reports at https://github\&.com/NOAA\-GFDL/FRE\-NCtools/issues\&.
+.SH "AUTHORS"
+.sp
+Zhi Liang
+.SH "COPYRIGHT AND LICENSE"
+.sp
+Copyright 2026 Geophysical Fluid Dynamics Laboratory
+.sp
+FRE\-NCTools is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version\&.
+.sp
+FRE\-NCTools is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE\&. See the GNU General Public License for more details\&.
